@@ -9,8 +9,8 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        "brand-purple": "#6B21A8",
-        "brand-purple-dark": "#3B0764",
+        "brand-purple": "#551760",
+        "brand-purple-dark": "#3a0f44",
         "brand-teal": "#14B8A6",
       },
       fontFamily: {

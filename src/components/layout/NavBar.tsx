@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useAppStore } from "@/store/useAppStore";
 
 const categories = [
   "Dresses",
@@ -31,6 +32,7 @@ export function NavBar() {
   const [catOpen, setCatOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+  const setActiveCategory = useAppStore((s) => s.setActiveCategory);
 
   return (
     <nav className="bg-white border-b border-slate-200 relative z-30">
@@ -54,7 +56,7 @@ export function NavBar() {
                   key={cat}
                   href="#"
                   className="block px-4 py-2 text-sm text-slate-700 hover:bg-brand-purple hover:text-white transition-colors"
-                  onClick={() => setCatOpen(false)}
+                  onClick={() => { setActiveCategory(cat); setCatOpen(false); }}
                 >
                   {cat}
                 </Link>

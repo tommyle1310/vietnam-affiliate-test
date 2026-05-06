@@ -1,5 +1,4 @@
 import { HeroBanner } from "@/components/home/HeroBanner";
-import { FeaturedCollections } from "@/components/home/FeaturedCollections";
 import { ProductGrid } from "@/components/home/ProductGrid";
 import { ProductSpotlight } from "@/components/home/ProductSpotlight";
 import { AwardsSection } from "@/components/home/AwardsSection";
@@ -11,7 +10,6 @@ export default function HomePage() {
   return (
     <>
       <HeroBanner />
-      <FeaturedCollections />
       <ProductGrid />
       <ProductSpotlight />
       <AwardsSection />
