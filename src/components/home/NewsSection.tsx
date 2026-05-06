@@ -42,71 +42,83 @@ export function NewsSection() {
       <div className="container mx-auto px-4 max-w-7xl">
         <SectionHeading>Nu Skin In The News</SectionHeading>
 
-        <div className="flex justify-end mb-4">
-          <Link href="#" className="text-sm text-slate-500 hover:text-brand-purple underline underline-offset-2 transition-colors">
-            View All &gt;&gt;
-          </Link>
-        </div>
-
-        <div className="relative">
-          <button
-            onClick={() => setSlide((s) => Math.max(0, s - 1))}
-            className="absolute -left-5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 border border-slate-300 bg-white flex items-center justify-center hover:border-brand-purple hover:text-brand-purple transition-colors shadow-sm"
-            aria-label="Previous"
-          >
-            <ChevronLeft size={16} />
-          </button>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-4">
-            {newsItems.map((item) => (
-              <Link key={item.id} href="#" className="group flex flex-col">
-                <div className="relative h-52 sm:h-64 overflow-hidden bg-slate-100">
-                  <Image
-                    src={item.image}
-                    alt={item.alt}
-                    fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <p className="mt-3 text-xs text-slate-700 leading-snug line-clamp-3">{item.headline}</p>
+        <div className="flex items-stretch gap-0">
+          {/* Left: news list with carousel */}
+          <div className="flex-1 min-w-0 pr-6">
+            <div className="flex justify-end mb-4">
+              <Link
+                href="#"
+                className="text-sm text-slate-500 hover:text-brand-purple underline underline-offset-2 transition-colors"
+              >
+                View All &gt;&gt;
               </Link>
-            ))}
+            </div>
 
-            {/* Feature card – desktop only */}
-            <div className="relative h-52 sm:h-64 overflow-hidden bg-slate-200 hidden lg:block">
-              <Image
-                src="https://placehold.co/300x380/c8d8e8/1a3a5a?text=News+Feature"
-                alt="Nu Skin In The News feature"
-                fill
-                sizes="20vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-black/40 flex flex-col items-start justify-end p-4">
-                <p className="text-white font-lexend font-bold text-xl leading-tight mb-1">News</p>
-                <p className="text-white/80 text-xs">Nu Skin In The News</p>
+            <div className="relative px-6">
+              <button
+                onClick={() => setSlide((s) => Math.max(0, s - 1))}
+                className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-8 h-8 border border-slate-300 bg-white flex items-center justify-center hover:border-brand-purple hover:text-brand-purple transition-colors shadow-sm"
+                aria-label="Previous"
+              >
+                <ChevronLeft size={16} />
+              </button>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                {newsItems.map((item) => (
+                  <Link key={item.id} href="#" className="group flex flex-col">
+                    <div className="relative h-52 sm:h-64 overflow-hidden bg-slate-100">
+                      <Image
+                        src={item.image}
+                        alt={item.alt}
+                        fill
+                        sizes="(max-width: 640px) 50vw, 25vw"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <p className="mt-3 text-xs text-slate-700 leading-snug line-clamp-3">
+                      {item.headline}
+                    </p>
+                  </Link>
+                ))}
               </div>
+
+              <button
+                onClick={() => setSlide((s) => s + 1)}
+                className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-8 h-8 border border-slate-300 bg-white flex items-center justify-center hover:border-brand-purple hover:text-brand-purple transition-colors shadow-sm"
+                aria-label="Next"
+              >
+                <ChevronRight size={16} />
+              </button>
+            </div>
+
+            <div className="flex justify-center gap-2 mt-8">
+              {Array.from({ length: dots }).map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setSlide(i)}
+                  className={`h-1.5 rounded-full transition-all ${
+                    i === slide % dots ? "w-8 bg-brand-purple" : "w-2 bg-slate-300"
+                  }`}
+                  aria-label={`Slide ${i + 1}`}
+                />
+              ))}
             </div>
           </div>
 
-          <button
-            onClick={() => setSlide((s) => s + 1)}
-            className="absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 border border-slate-300 bg-white flex items-center justify-center hover:border-brand-purple hover:text-brand-purple transition-colors shadow-sm"
-            aria-label="Next"
-          >
-            <ChevronRight size={16} />
-          </button>
-        </div>
-
-        <div className="flex justify-center gap-2 mt-8">
-          {Array.from({ length: dots }).map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setSlide(i)}
-              className={`h-1.5 rounded-full transition-all ${i === slide % dots ? "w-8 bg-brand-purple" : "w-2 bg-slate-300"}`}
-              aria-label={`Slide ${i + 1}`}
+          {/* Right: full-height poster */}
+          <div className="hidden lg:block w-64 xl:w-72 flex-shrink-0 relative">
+            <Image
+              src="https://placehold.co/300x700/c8d8e8/1a3a5a?text=."
+              alt="Nu Skin In The News feature"
+              fill
+              sizes="288px"
+              className="object-cover"
             />
-          ))}
+            <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-center px-6">
+              <p className="text-white font-lexend font-bold text-3xl leading-tight mb-3">News</p>
+              <p className="text-white/80 text-sm leading-relaxed">Nu Skin In The News</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

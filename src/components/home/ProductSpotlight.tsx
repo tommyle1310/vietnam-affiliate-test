@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export function ProductSpotlight() {
   return (
-    <section className="py-14 bg-stone-50">
+    <section className="py-14 bg-[#F3F2EE]">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 items-center">
           {/* Left – large product image with sale badge */}
@@ -17,7 +17,7 @@ export function ProductSpotlight() {
                 className="object-cover"
               />
             </div>
-            <div className="absolute top-8 right-8 w-20 h-20 rounded-full bg-brand-purple text-white flex flex-col items-center justify-center text-center shadow-lg">
+            <div className="absolute -top-8 right-0 w-20 h-20 rounded-full bg-brand-purple text-white flex flex-col items-center justify-center text-center shadow-lg">
               <span className="text-[9px] font-medium leading-tight">Sale Of</span>
               <span className="font-lexend font-bold text-sm leading-tight">$29.99</span>
             </div>

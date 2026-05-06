@@ -44,13 +44,18 @@ export function HeroBanner() {
       <div className="container mx-auto max-w-7xl flex">
         {/* Left category sidebar – desktop only, spans hero + collections */}
         <div className="hidden lg:flex flex-col w-[260px] flex-shrink-0 bg-white border-r border-slate-200">
+          {/* Categories header */}
+          <div className="flex items-center justify-between px-5 py-3.5 bg-brand-purple text-white text-sm font-semibold flex-shrink-0">
+            <span>Categories</span>
+            <ChevronDown size={13} />
+          </div>
           {categories.map((cat) => (
             <button
               key={cat.name}
               onClick={() => setActiveCategory(cat.name)}
               className={`flex items-center justify-between px-5 py-3.5 text-sm border-b border-slate-100 transition-colors group w-full text-left ${
                 activeCategory === cat.name
-                  ? "text-brand-purple font-semibold bg-purple-50 border-l-2 border-l-brand-purple"
+                  ? "text-brand-purple font-semibold bg-brand-purple/10 border-l-2 border-l-brand-purple"
                   : "text-slate-700 hover:text-brand-purple"
               }`}
             >

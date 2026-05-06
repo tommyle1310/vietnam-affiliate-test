@@ -71,28 +71,26 @@ export function ProductGrid() {
               </h3>
               <p className="text-slate-500 text-sm">Browse our best</p>
             </div>
-            <div className="flex gap-2 mt-6">
-              <button
-                onClick={() => setStart((s) => Math.max(0, s - 1))}
-                disabled={start === 0}
-                className="w-8 h-8 border border-slate-300 flex items-center justify-center hover:border-brand-purple hover:text-brand-purple disabled:opacity-30 transition-colors"
-                aria-label="Previous"
-              >
-                <ChevronLeft size={16} />
-              </button>
-              <button
-                onClick={() => setStart((s) => Math.min(products.length - VISIBLE, s + 1))}
-                disabled={start >= products.length - VISIBLE}
-                className="w-8 h-8 border border-slate-300 flex items-center justify-center hover:border-brand-purple hover:text-brand-purple disabled:opacity-30 transition-colors"
-                aria-label="Next"
-              >
-                <ChevronRight size={16} />
-              </button>
-            </div>
           </div>
 
           {/* Right – tabs + product carousel */}
-          <div>
+          <div className="relative">
+            <button
+              onClick={() => setStart((s) => Math.max(0, s - 1))}
+              disabled={start === 0}
+              className="absolute -left-4 top-[40%] -translate-y-1/2 z-10 w-8 h-8 border border-slate-300 bg-white flex items-center justify-center hover:border-brand-purple hover:text-brand-purple disabled:opacity-30 transition-colors shadow-sm"
+              aria-label="Previous"
+            >
+              <ChevronLeft size={16} />
+            </button>
+            <button
+              onClick={() => setStart((s) => Math.min(products.length - VISIBLE, s + 1))}
+              disabled={start >= products.length - VISIBLE}
+              className="absolute -right-4 top-[40%] -translate-y-1/2 z-10 w-8 h-8 border border-slate-300 bg-white flex items-center justify-center hover:border-brand-purple hover:text-brand-purple disabled:opacity-30 transition-colors shadow-sm"
+              aria-label="Next"
+            >
+              <ChevronRight size={16} />
+            </button>
             <div className="flex items-center justify-between border-b border-slate-200 mb-6">
               <div className="flex gap-6">
                 {(["description", "specifications"] as const).map((t) => (

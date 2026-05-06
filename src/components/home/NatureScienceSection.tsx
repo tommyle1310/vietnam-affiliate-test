@@ -6,7 +6,7 @@ export function NatureScienceSection() {
     <section className="py-14 bg-white">
       <div className="container mx-auto px-4 max-w-7xl space-y-6">
         {/* Row 1: image left + text right */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 border border-slate-100">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 ">
           <div className="relative h-72 lg:h-80">
             <Image
               src="https://placehold.co/700x500/e6f0e8/1a5c2a?text=Force+for+Good"
@@ -16,7 +16,7 @@ export function NatureScienceSection() {
               className="object-cover"
             />
           </div>
-          <div className="bg-white p-8 lg:p-12 flex flex-col justify-center">
+          <div className="bg-[#F7F7F7] p-8 lg:p-12 flex flex-col justify-center">
             <h3 className="font-lexend font-bold text-2xl lg:text-3xl text-slate-900 mb-4">
               Being a Force for Good
             </h3>
@@ -34,8 +34,8 @@ export function NatureScienceSection() {
         </div>
 
         {/* Row 2: text left + image right */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 border border-slate-100">
-          <div className="bg-slate-50 p-8 lg:p-12 flex flex-col justify-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 ">
+          <div className="bg-[#F7F7F7] p-8 lg:p-12 flex flex-col justify-center">
             <h3 className="font-lexend font-bold text-2xl lg:text-3xl text-slate-900 mb-4">
               Nature + Science
             </h3>
