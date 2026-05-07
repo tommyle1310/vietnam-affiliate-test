@@ -9,7 +9,7 @@ export function NatureScienceSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 ">
           <div className="relative h-72 lg:h-80">
             <Image
-              src="https://placehold.co/700x500/e6f0e8/1a5c2a?text=Force+for+Good"
+              src="/nature-science-1.jpg"
               alt="Nu Skin – Being a Force for Good"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -21,13 +21,18 @@ export function NatureScienceSection() {
               Being a Force for Good
             </h3>
             <p className="text-slate-500 text-sm leading-relaxed mb-6">
-              Some call it corporate social responsibility. We call it our purpose. Together we’re engaged in
-              initiatives worldwide—nourishing thousands of hungry children, funding pediatric health and wellness
-              services, or striving for a more sustainable future. And sometimes, we’re simply taking meaningful
-              steps to improve our local communities. Whatever we do, we believe changing the world begins with a
-              single action.
+              Some call it corporate social responsibility. We call it our
+              purpose. Together we’re engaged in initiatives
+              worldwide—nourishing thousands of hungry children, funding
+              pediatric health and wellness services, or striving for a more
+              sustainable future. And sometimes, we’re simply taking meaningful
+              steps to improve our local communities. Whatever we do, we believe
+              changing the world begins with a single action.
             </p>
-            <Link href="#" className="text-sm font-semibold text-slate-700 hover:text-brand-purple transition-colors underline-offset-2 hover:underline">
+            <Link
+              href="#"
+              className="text-sm font-semibold text-slate-700 hover:text-brand-purple transition-colors underline-offset-2 hover:underline"
+            >
               Explore our projects
             </Link>
           </div>
@@ -40,19 +45,24 @@ export function NatureScienceSection() {
               Nature + Science
             </h3>
             <p className="text-slate-500 text-sm leading-relaxed mb-6">
-              Capturing the best in nature to bring you the best results is our personal mission. We combine
-              powerful ingredients with innovative science and technology. The result? World-class products that
-              deliver real benefits. And even though we’ve spent more than 30 years researching aging at the
-              genetic level, Mother Nature continually inspires us to push the boundaries of inquiry and innovation.
-              We bottle what’s best and bring it right to your door.
+              Capturing the best in nature to bring you the best results is our
+              personal mission. We combine powerful ingredients with innovative
+              science and technology. The result? World-class products that
+              deliver real benefits. And even though we’ve spent more than 30
+              years researching aging at the genetic level, Mother Nature
+              continually inspires us to push the boundaries of inquiry and
+              innovation. We bottle what’s best and bring it right to your door.
             </p>
-            <Link href="#" className="text-sm font-semibold text-slate-700 hover:text-brand-purple transition-colors underline-offset-2 hover:underline">
+            <Link
+              href="#"
+              className="text-sm font-semibold text-slate-700 hover:text-brand-purple transition-colors underline-offset-2 hover:underline"
+            >
               Discover more
             </Link>
           </div>
           <div className="relative h-72 lg:h-80">
             <Image
-              src="https://placehold.co/700x500/e0ede8/1a4a3a?text=Nature+%2B+Science"
+              src="/nature-science-2.jpg"
               alt="Nature and Science – botanical ingredients"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"

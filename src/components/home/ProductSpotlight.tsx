@@ -10,7 +10,7 @@ export function ProductSpotlight() {
           <div className="relative">
             <div className="relative h-[380px] lg:h-[460px] w-full bg-stone-100">
               <Image
-                src="https://placehold.co/700x600/f0ece8/3a0f44?text=ageLOC+iO"
+                src="/product-spotlight.jpg"
                 alt="ageLOC LumiSpa iO – featured product"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

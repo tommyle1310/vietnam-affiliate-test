@@ -6,19 +6,13 @@ export function TopBar() {
     <div className="bg-slate-800 text-slate-300 text-xs">
       <div className="container mx-auto px-4 flex items-center justify-between h-8 max-w-7xl">
         <div className="flex items-center gap-1">
-          <Link href="#" className="hover:text-white transition-colors">
-            FAQs
-          </Link>
+          <Link href="#" className="hover:text-white transition-colors">FAQs</Link>
           <span className="mx-1 text-slate-500">|</span>
-          <Link href="#" className="hover:text-white transition-colors">
-            Help
-          </Link>
-          <span className="mx-1 text-slate-500">|</span>
-          <Link href="#" className="hover:text-white transition-colors">
-            Support
-          </Link>
+          <Link href="#" className="hover:text-white transition-colors">Help</Link>
+          <span className="mx-1 text-slate-500 hidden sm:inline">|</span>
+          <Link href="#" className="hover:text-white transition-colors hidden sm:inline">Support</Link>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="hidden sm:flex items-center gap-3">
           <Link href="#" aria-label="Facebook" className="hover:text-white transition-colors">
             <Facebook size={13} />
           </Link>

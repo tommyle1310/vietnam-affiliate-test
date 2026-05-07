@@ -3,13 +3,14 @@
 import Image from "next/image";
 import { useCart } from "@/hooks/useCart";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
 export interface ProductCardProps {
   id: string;
   brand: string;
   name: string;
   price: string;
-  originalPrice: string;
+  originalPrice?: string;
   imageSrc: string;
   saleLabel?: string;
 }
@@ -55,7 +56,7 @@ export function ProductCard({
           <span className="text-slate-400 text-xs line-through">{originalPrice}</span>
         </div>
         <Button
-          onClick={addToCart}
+          onClick={() => { addToCart(); toast.success(`Added to cart`, { description: name }); }}
           size="sm"
           className="w-full"
           aria-label={`Add ${name} to cart`}

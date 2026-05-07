@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, ChevronDown, ChevronLeft } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
+import { NavBar } from "@/components/layout/NavBar";
 
 const categories = [
   { name: "Dresses", hasChildren: true },
@@ -41,6 +42,7 @@ export function HeroBanner() {
 
   return (
     <section>
+      <NavBar />
       <div className="container mx-auto max-w-7xl flex">
         {/* Left category sidebar – desktop only, spans hero + collections */}
         <div className="hidden lg:flex flex-col w-[260px] flex-shrink-0 bg-white border-r border-slate-200">
@@ -91,7 +93,7 @@ export function HeroBanner() {
               </h1>
               <Link
                 href="#"
-                className="inline-block border-2 border-white text-white text-sm font-semibold px-10 py-3 hover:bg-white hover:text-slate-900 transition-all"
+                className="inline-block bg-white text-slate-900 border-2 border-white text-sm font-semibold px-10 py-3 hover:bg-black hover:text-white transition-all"
               >
                 Shop Now
               </Link>
@@ -111,36 +113,30 @@ export function HeroBanner() {
           </div>
 
           {/* Featured collections – directly below hero, same right column */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-slate-200 bg-white">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-slate-100">
             {collections.map((col, index) => (
-              <div
-                key={index}
-                className={`flex h-60 lg:h-72 bg-white${
-                  index === 0 ? " border-b sm:border-b-0 sm:border-r border-slate-200" : ""
-                }`}
-              >
-                <div className="flex flex-col justify-center px-8 lg:px-10 flex-1 min-w-0">
-                  <p className="text-[11px] text-slate-400 font-medium uppercase tracking-widest mb-2">
+              <div key={index} className="relative h-60 lg:h-72 overflow-hidden group">
+                <Image
+                  src={col.image}
+                  alt={col.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 50vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent" />
+                <div className="absolute inset-0 flex flex-col justify-center px-8">
+                  <p className="text-[11px] text-white/70 font-medium uppercase tracking-widest mb-2">
                     {col.tag}
                   </p>
-                  <h3 className="font-lexend font-bold text-xl lg:text-2xl text-slate-800 mb-5 leading-snug">
+                  <h3 className="font-lexend font-bold text-xl lg:text-2xl text-white mb-5 leading-snug">
                     {col.title}
                   </h3>
                   <Link
                     href={col.href}
-                    className="inline-block border border-brand-purple text-brand-purple text-xs font-medium px-5 py-2 w-fit hover:bg-brand-purple hover:text-white transition-colors"
+                    className="inline-block border border-white text-white text-xs font-medium px-5 py-2 w-fit hover:bg-white hover:text-slate-900 transition-colors"
                   >
                     Shop Now
                   </Link>
-                </div>
-                <div className="relative w-44 sm:w-48 lg:w-64 flex-shrink-0 overflow-hidden">
-                  <Image
-                    src={col.image}
-                    alt={col.alt}
-                    fill
-                    sizes="(max-width: 640px) 40vw, (max-width: 1024px) 25vw, 256px"
-                    className="object-cover"
-                  />
                 </div>
               </div>
             ))}

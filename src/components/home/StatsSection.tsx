@@ -14,13 +14,13 @@ export function StatsSection() {
         <SectionHeading>The Nu Skin Way</SectionHeading>
 
         <div className="border border-slate-200 px-8 py-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 items-start sm:items-center">
             <div>
-              <h2 className="font-lexend font-bold text-2xl lg:text-3xl text-slate-900 leading-snug">
+              <h2 className="font-lexend font-regular text-2xl lg:text-3xl text-slate-900 leading-snug">
                 Nu Skin,<br />Improving Lives Everyday
               </h2>
             </div>
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-3 gap-4 sm:gap-6">
               {stats.map((s) => (
                 <div key={s.value}>
                   <p className="font-lexend font-bold text-2xl lg:text-3xl text-slate-900 mb-1">{s.value}</p>

@@ -51,13 +51,13 @@ export function ProductGrid() {
   const [start, setStart] = useState(0);
 
   return (
-    <section className="py-14 bg-white">
+    <section className="py-14 bg-[#F3F7F8]">
       <div className="container mx-auto px-4 max-w-7xl">
         <SectionHeading>Most Popular Products</SectionHeading>
 
         <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6">
-          {/* Left – spotlight text panel */}
-          <div className="relative bg-slate-50 border border-slate-100 p-8 flex flex-col justify-between overflow-hidden min-h-[280px]">
+          {/* Left – spotlight text panel – hidden on mobile */}
+          <div className="relative bg-slate-50 border border-slate-100 p-8 hidden lg:flex flex-col justify-between overflow-hidden min-h-[280px]">
             {[0, 1, 2, 3, 4].map((i) => (
               <span
                 key={i}
@@ -74,11 +74,11 @@ export function ProductGrid() {
           </div>
 
           {/* Right – tabs + product carousel */}
-          <div className="relative">
+          <div className="relative lg:col-span-1">
             <button
               onClick={() => setStart((s) => Math.max(0, s - 1))}
               disabled={start === 0}
-              className="absolute -left-4 top-[40%] -translate-y-1/2 z-10 w-8 h-8 border border-slate-300 bg-white flex items-center justify-center hover:border-brand-purple hover:text-brand-purple disabled:opacity-30 transition-colors shadow-sm"
+              className="hidden lg:flex absolute -left-4 top-[40%] -translate-y-1/2 z-10 w-8 h-8 border border-slate-300 bg-white items-center justify-center hover:border-brand-purple hover:text-brand-purple disabled:opacity-30 transition-colors shadow-sm"
               aria-label="Previous"
             >
               <ChevronLeft size={16} />
@@ -86,18 +86,18 @@ export function ProductGrid() {
             <button
               onClick={() => setStart((s) => Math.min(products.length - VISIBLE, s + 1))}
               disabled={start >= products.length - VISIBLE}
-              className="absolute -right-4 top-[40%] -translate-y-1/2 z-10 w-8 h-8 border border-slate-300 bg-white flex items-center justify-center hover:border-brand-purple hover:text-brand-purple disabled:opacity-30 transition-colors shadow-sm"
+              className="hidden lg:flex absolute -right-4 top-[40%] -translate-y-1/2 z-10 w-8 h-8 border border-slate-300 bg-white items-center justify-center hover:border-brand-purple hover:text-brand-purple disabled:opacity-30 transition-colors shadow-sm"
               aria-label="Next"
             >
               <ChevronRight size={16} />
             </button>
-            <div className="flex items-center justify-between border-b border-slate-200 mb-6">
-              <div className="flex gap-6">
+            <div className="flex flex-col xs:flex-row items-start xs:items-center justify-between border-b border-slate-200 mb-6 gap-1">
+              <div className="flex gap-4 sm:gap-6">
                 {(["description", "specifications"] as const).map((t) => (
                   <button
                     key={t}
                     onClick={() => setTab(t)}
-                    className={`pb-2 text-sm font-medium uppercase tracking-wide transition-colors ${
+                    className={`pb-2 text-[11px] sm:text-sm font-medium uppercase tracking-wide transition-colors ${
                       tab === t
                         ? "border-b-2 border-brand-purple text-brand-purple"
                         : "text-slate-400 hover:text-slate-700"
@@ -107,18 +107,24 @@ export function ProductGrid() {
                   </button>
                 ))}
               </div>
-              <Link href="#" className="text-sm text-slate-500 hover:text-brand-purple transition-colors hover:underline underline-offset-2">
+              <Link href="#" className="text-[11px] sm:text-sm text-slate-500 hover:text-brand-purple transition-colors hover:underline underline-offset-2 pb-1">
                 View All &gt;&gt;
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {/* Mobile: show all in 2-col grid; Desktop: carousel */}
+            <div className="grid grid-cols-2 sm:hidden gap-4">
+              {products.map((p) => (
+                <ProductCard key={p.id} {...p} />
+              ))}
+            </div>
+            <div className="hidden sm:grid grid-cols-3 gap-4">
               {products.slice(start, start + VISIBLE).map((p) => (
                 <ProductCard key={p.id} {...p} />
               ))}
             </div>
 
-            <div className="flex justify-center gap-2 mt-6">
+            <div className="hidden sm:flex justify-center gap-2 mt-6">
               {Array.from({ length: products.length - VISIBLE + 1 }).map((_, i) => (
                 <button
                   key={i}

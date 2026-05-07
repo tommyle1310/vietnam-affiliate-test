@@ -4,8 +4,8 @@ import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import { TopBar } from "@/components/layout/TopBar";
 import { Header } from "@/components/layout/Header";
-import { NavBar } from "@/components/layout/NavBar";
 import { Footer } from "@/components/layout/Footer";
+import { Toaster } from "sonner";
 
 const lexend = Lexend({
   subsets: ["latin"],
@@ -28,9 +28,9 @@ export default function RootLayout({
       <body className="font-geist antialiased">
         <TopBar />
         <Header />
-        <NavBar />
         <main>{children}</main>
         <Footer />
+        <Toaster position="bottom-right" richColors />
       </body>
     </html>
   );
